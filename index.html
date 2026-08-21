@@ -102,6 +102,100 @@
       <input type="number" id="workers" min="1" class="w-full p-3 border rounded">
     </div>
   </div>
+  
+ <!-- ========================= -->
+<!-- 養生・機材 -->
+<!-- ========================= -->
+<div class="space-y-4">
+  <h3 class="text-lg font-bold border-b pb-1">養生・機材</h3>
+
+  <!-- 塩ビ -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="kuro" onchange="toggleCount('kuro_select', this, '枚')">
+    <span class="w-40">塩ビ</span>
+    <select id="kuro_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- サス板 -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="sas" onchange="toggleCount('sas_select', this, '枚')">
+    <span class="w-40">サス板</span>
+    <select id="sas_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- コンパネ -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="conpane" onchange="toggleCount('conpane_select', this, '枚')">
+    <span class="w-40">コンパネ</span>
+    <select id="conpane_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- 厚コンパネ -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="thick_conpane" onchange="toggleCount('thick_conpane_select', this, '枚')">
+    <span class="w-40">厚コンパネ</span>
+    <select id="thick_conpane_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- CR用塩ビ -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="cut_sas" onchange="toggleCount('cut_sas_select', this, '枚')">
+    <span class="w-40">CR用塩ビ</span>
+    <select id="cut_sas_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- CR用ジュラ -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="cr_jura" onchange="toggleCount('cr_jura_select', this, '枚')">
+    <span class="w-40">CR用ジュラ</span>
+    <select id="cr_jura_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- CR用アルミ -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="cr_alumi" onchange="toggleCount('cr_alumi_select', this, '枚')">
+    <span class="w-40">CR用アルミ</span>
+    <select id="cr_alumi_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- CR用サス板 -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="cr_sas" onchange="toggleCount('cr_sas_select', this, '枚')">
+    <span class="w-40">CR用サス板</span>
+    <select id="cr_sas_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- 道具箱（5個まで） -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="jackbox" onchange="toggleCountLimit('jackbox_select', this, '個', 5)">
+    <span class="w-40">道具箱</span>
+    <select id="jackbox_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- CR用道具箱（5個まで） -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="cr_jackbox" onchange="toggleCountLimit('cr_jackbox_select', this, '個', 5)">
+    <span class="w-40">CR用道具箱</span>
+    <select id="cr_jackbox_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- ハンドリフト（本） -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="handlift" onchange="toggleCount('handlift_select', this, '本')">
+    <span class="w-40">ハンドリフト</span>
+    <select id="handlift_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+  <!-- リフター（本） -->
+  <div class="flex items-center gap-3">
+    <input type="checkbox" id="lifter" onchange="toggleCount('lifter_select', this, '本')">
+    <span class="w-40">リフター</span>
+    <select id="lifter_select" class="p-2 border rounded bg-white" style="display:none;"></select>
+  </div>
+
+</div>
+
+ 
   <!-- ========================= -->
   <!-- 必要車両 -->
   <!-- ========================= -->
@@ -490,6 +584,47 @@ document.querySelectorAll(".vehicle-check").forEach(cb => {
   });
 });
 
+/* 養生・機材：チェックで枚数/本数プルダウン表示（上限100） */
+function toggleCount(selectId, checkbox, unit) {
+    const select = document.getElementById(selectId);
+
+    if (checkbox.checked) {
+        select.style.display = "inline-block";
+        select.innerHTML = '<option value="">選択してください</option>';
+
+        for (let i = 1; i <= 100; i++) {
+            const option = document.createElement("option");
+            option.value = `${i}${unit}`;
+            option.textContent = `${i}${unit}`;
+            select.appendChild(option);
+        }
+
+    } else {
+        select.style.display = "none";
+        select.innerHTML = "";
+    }
+}
+
+/* ジャッキ箱など：上限指定（今回は5個） */
+function toggleCountLimit(selectId, checkbox, unit, limit) {
+    const select = document.getElementById(selectId);
+
+    if (checkbox.checked) {
+        select.style.display = "inline-block";
+        select.innerHTML = '<option value="">選択してください</option>';
+
+        for (let i = 1; i <= limit; i++) {
+            const option = document.createElement("option");
+            option.value = `${i}${unit}`;
+            option.textContent = `${i}${unit}`;
+            select.appendChild(option);
+        }
+
+    } else {
+        select.style.display = "none";
+        select.innerHTML = "";
+    }
+}
 
 /* 一時保存 */
 function saveData() {
@@ -518,6 +653,27 @@ function saveData() {
       count: document.querySelector(`.vehicle-count[data-id="${id}"]`).value,
       note: document.querySelector(`.vehicle-note[data-id="${id}"]`).value
     });
+  });
+  /* 養生・機材の取得 */
+  const materials = [
+    { id: "kuro", label: "塩ビ", select: "kuro_select" },
+    { id: "sas", label: "サス板", select: "sas_select" },
+    { id: "conpane", label: "コンパネ", select: "conpane_select" },
+    { id: "thick_conpane", label: "厚コンパネ", select: "thick_conpane_select" },
+    { id: "cut_sas", label: "CR用塩ビ", select: "cut_sas_select" },
+    { id: "cr_jura", label: "CR用ジュラ", select: "cr_jura_select" },
+    { id: "cr_alumi", label: "CR用アルミ", select: "cr_alumi_select" },
+    { id: "cr_sas", label: "CR用サス板", select: "cr_sas_select" },
+    { id: "jackbox", label: "道具箱", select: "jackbox_select" },
+    { id: "cr_jackbox", label: "CR用道具箱", select: "cr_jackbox_select" },
+    { id: "handlift", label: "ハンドリフト", select: "handlift_select" },
+    { id: "lifter", label: "リフター", select: "lifter_select" }
+  ];
+
+  data.materials = materials.map(m => {
+    const checked = document.getElementById(m.id).checked;
+    const count = document.getElementById(m.select).value;
+    return { id: m.id, select: m.select, label: m.label, checked, count };
   });
 
   localStorage.setItem("previewData", JSON.stringify(data));
@@ -608,6 +764,32 @@ function generateMail() {
       text += "\n";
     }
   });
+/* 養生・機材 */
+text += "\n■養生・機材\n";
+
+const materials = [
+  { id: "kuro", label: "塩ビ", select: "kuro_select" },
+  { id: "sas", label: "サス板", select: "sas_select" },
+  { id: "conpane", label: "コンパネ", select: "conpane_select" },
+  { id: "thick_conpane", label: "厚コンパネ", select: "thick_conpane_select" },
+  { id: "cut_sas", label: "CR用塩ビ", select: "cut_sas_select" },
+  { id: "cr_jura", label: "CR用ジュラ", select: "cr_jura_select" },
+  { id: "cr_alumi", label: "CR用アルミ", select: "cr_alumi_select" },
+  { id: "cr_sas", label: "CR用サス板", select: "cr_sas_select" },
+  { id: "jackbox", label: "道具箱", select: "jackbox_select" },
+  { id: "cr_jackbox", label: "CR用道具箱", select: "cr_jackbox_select" },
+  { id: "handlift", label: "ハンドリフト", select: "handlift_select" },
+  { id: "lifter", label: "リフター", select: "lifter_select" }
+];
+
+materials.forEach(m => {
+  const checked = document.getElementById(m.id).checked;
+  const count = document.getElementById(m.select).value;
+
+  if (checked && count) {
+    text += "・" + m.label + "：" + count + "\n";
+  }
+});
 
   text += "\n■搬入経路\n" + route.value + "\n\n";
   text += "■危険ポイント\n" + danger.value + "\n\n";
